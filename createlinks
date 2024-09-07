@@ -1,0 +1,63 @@
+#!/usr/bin/perl -w
+use esmith::Build::CreateLinks qw(:all);
+# our event specific for updating with yum without reboot
+$event = 'smeserver-unjunkmgr-update';
+#add here the path to your templates needed to expand
+#see the /etc/systemd/system-preset/49-koozali.preset should be present for systemd integration on all you yum update event
+
+foreach my $file (qw(
+               	/etc/systemd/system-preset/49-koozali.preset
+		/etc/httpd/conf/httpd.conf
+		/etc/crontab
+))
+{
+    templates2events( $file, $event );
+}
+#action needed in case we have a systemd unit
+event_link('systemd-default', $event, '10');
+event_link('systemd-reload', $event, '50');
+#action specific to this package
+#event_link('action', $event, '30');
+#services we need to restart
+safe_symlink('restart',"root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
+#and Server Manager panel link
+#panel_link('somefunction', 'manager');
+
+
+
+use esmith::Build::CreateLinks qw(:all);
+
+# Start and stop links
+
+#--------------------------------------------------
+# functions for manager panel
+#--------------------------------------------------
+my $panel = "manager";
+
+panel_link( "unjunkmgr", $panel );
+
+# Events links
+
+my $event = 'unjunkmgr-conf';
+
+# Templates
+
+foreach (qw(
+    /etc/httpd/conf/httpd.conf
+    /etc/crontab
+    ))
+{
+    templates2events( "$_", qw(
+            unjunkmgr-conf
+            console-save
+            bootstrap-console-save
+            )
+    );
+}
+
+# Actions
+
+# Services
+safe_symlink( "sigusr1",
+    "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith" );
+

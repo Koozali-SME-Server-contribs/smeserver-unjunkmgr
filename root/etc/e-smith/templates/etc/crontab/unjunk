@@ -1,0 +1,28 @@
+{
+    use esmith::ConfigDB;
+
+    my $dbh = esmith::ConfigDB->open()
+        || die "Unable to open configuration dbase.";
+    my %sa_conf = $dbh->get('unjunkmgr')->props;
+
+    while ( my ( $parameter, $value ) = each(%sa_conf) ) {
+        if ( $parameter eq 'enabled' ) {
+            $enabled = $value;
+        }
+        if ( $parameter eq 'useremails' ) {
+            $user_emails = $value;
+        }
+    }
+
+    $OUT = "";
+    if ( uc($enabled) eq 'YES' ) {
+        $OUT .= "# Schedule the UnJunk every 5 minutes\n";
+        $OUT
+            .= "0-59/5 * * * * root /usr/local/unjunkmgr/spamchanger.pl -file=/tmp/unjunk.file\n";
+        $OUT .= "\n";
+        $OUT
+            .= "# Schedule the weekly Blocked Junk Summary to arrive at 1PM Friday\n";
+        $OUT .= "0 13 * * 5 root /usr/local/unjunkmgr/spamreminder.pl\n";
+    }
+}
+

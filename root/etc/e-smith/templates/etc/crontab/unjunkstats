@@ -1,0 +1,33 @@
+{
+    use esmith::ConfigDB;
+
+    my $dbh = esmith::ConfigDB->open()
+        || die "Unable to open configuration dbase.";
+    my %sa_conf = $dbh->get('unjunkmgr')->props;
+
+    while ( my ( $parameter, $value ) = each(%sa_conf) ) {
+        if ( $parameter eq 'enabled' ) {
+            $enabled = $value;
+        }
+    }
+
+    $OUT = "";
+    if ( uc($enabled) eq 'YES' ) {
+
+        my $random_hour = 5 + int( rand(50) );
+        $OUT .= "# Hourly Antivirus stats (random minute)\n";
+        $OUT .= $random_hour . " * * * * root /usr/local/unjunkmgr/spamfilter-statsclient.pl viruswebstats hour\n";
+        $OUT .= "# The last 24 hour Antivirus stats (random minute)\n";
+        $OUT .= $random_hour . " * * * * root /usr/local/unjunkmgr/spamfilter-statsclient.pl viruswebstats day\n";
+        $OUT .= "# Hourly Spam stats (random minute)\n";
+        $OUT .= $random_hour . " * * * * root /usr/local/unjunkmgr/spamfilter-statsclient.pl spamwebstats hour\n";
+        $OUT .= "# The last 24 hour Spam stats (random minute)\n";
+        $OUT .= $random_hour . " * * * * root /usr/local/unjunkmgr/spamfilter-statsclient.pl spamwebstats day\n";
+
+        $OUT .= "\n";
+        $OUT .= "# Now get the MRTG stats run\n";
+        $OUT .= $random_hour . ' * * * * root /usr/bin/mrtg /etc/mrtg/unjunkstats.cfg >/dev/null 2>&1';
+        $OUT .= "\n";
+    }
+}
+
