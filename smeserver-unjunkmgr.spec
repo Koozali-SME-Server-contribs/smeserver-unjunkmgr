@@ -5,7 +5,7 @@
 Summary: SME Server UnJunk Manager
 %define name smeserver-unjunkmgr
 %define version 3.1
-%define release 7
+%define release 8
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -16,9 +16,9 @@ Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArch: noarch
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 Requires: smeserver-release >= 10.0
-Requires: e-smith-apache >= 2.6.0-19
+Requires: smeserver-apache >= 2.6.0-19
 Requires: perl-MIME-Lite => 3
 Requires: perl-DateManip => 5.40
 Requires: mrtg
@@ -27,6 +27,9 @@ Requires: jpgraph
 Obsoletes: sme-unjunkmgr
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 3.1-8.sme
+- Fix e-smith references in smeserver-unjunkmgr [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 3.1-7.sme
 - Roll up patches and move to git repo [SME: 12338]
 
