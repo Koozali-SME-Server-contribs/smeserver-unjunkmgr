@@ -220,29 +220,10 @@ sub Corporate_Statistics {
         'Dec' => 11
     );
 
-    #if ( $SME_version == 7 ) {
-
-    # SME 7x
-    $logfile     = '/var/log/qpsmtpd/current';
+    $logfile     = '/var/log/qpsmtpd/qpsmtpd.log';
     $spamstring  = 'check_spam: Yes';
     $checkstring = 'check_spam:';
     $virusstring = 'clamscan results';
-
-    #}
-    #else {
-    #    if ( $type eq 'virus' or $type eq 'viruswebstats' ) {
-    #        $logfile = '/var/log/amavis-ng/amavis-ng.log';
-    #    }
-    #    else {
-    #        $logfile = '/var/log/maillog';
-    #    }
-    #
-    #    $spamstring       = 'identified spam';
-    #    $spamclean        = 'clean message';
-    #    $checkstring      = 'spamd: result:';
-    #    $virusfoundstring = 'CLAMD found:';
-    #    $virusstring      = 'Starting AMaViS';
-    #}
 
     my $virus_list;
     my $virus_count      = 0;
@@ -271,8 +252,8 @@ sub Corporate_Statistics {
 
         #if ( $SME_version == 7 ) {
 
-# if (not open(LOG,"/usr/local/bin/tai64nlocal < $logfile | /bin/grep $checkstring|")) {
-        if ( not open( LOG, "/usr/local/bin/tai64nlocal < $logfile |" ) ) {
+# if (not open(LOG,"/usr/bin/tai64nlocal < $logfile | /bin/grep $checkstring|")) {
+        if ( not open( LOG, "/usr/bin/tai64nlocal < $logfile |" ) ) {
             printf(
                 "Error opening logfile (%s) for corporate spam reports - %s\n",
                 $logfile, $! );
@@ -281,7 +262,7 @@ sub Corporate_Statistics {
 
   #}
   #else {
-  #    if ( not open( LOG, "/usr/local/bin/tai64nlocal < $logfile|" ) ) {
+  #    if ( not open( LOG, "/usr/bin/tai64nlocal < $logfile|" ) ) {
   #        printf(
   #            "Error opening logfile (%s) for corporate spam reports - %s\n",
   #            $logfile, $! );
@@ -290,9 +271,9 @@ sub Corporate_Statistics {
   #}
     }
     else {
-        if ( not open( LOG, "/usr/local/bin/tai64nlocal < $logfile |" ) ) {
+        if ( not open( LOG, "/usr/bin/tai64nlocal < $logfile |" ) ) {
 
-# if (not open(LOG,"/usr/local/bin/tai64nlocal < $logfile | /bin/grep -A 1 \'$virusstring\'|")) {
+# if (not open(LOG,"/usr/bin/tai64nlocal < $logfile | /bin/grep -A 1 \'$virusstring\'|")) {
             printf(
                 "Error opening logfile (%s) for corporate spam reports - %s\n",
                 $logfile, $! );

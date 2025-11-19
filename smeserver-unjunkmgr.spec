@@ -5,7 +5,7 @@
 Summary: SME Server UnJunk Manager
 %define name smeserver-unjunkmgr
 %define version 3.1
-%define release 8
+%define release 9
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -27,6 +27,10 @@ Requires: jpgraph
 Obsoletes: sme-unjunkmgr
 
 %changelog
+* Tue Nov 18 2025 Jean-Philippe Pialasse <jpp@koozali.org> 3.1-9.sme
+- fix tai64nlocal path 
+- update path to qpsmtpd log
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 3.1-8.sme
 - Fix e-smith references in smeserver-unjunkmgr [SME: 12732]
 
